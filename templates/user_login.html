@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LegalMetriX | Login</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Work Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #173f9e;
+        --navy: #0b1736;
+        --text: #172033;
+        --muted: #667085;
+        --soft: #f5f8ff;
+        --border: #e7ecf5;
+        --success: #149447;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Work Sans", sans-serif;
+        color: var(--text);
+        background: #fff;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar {
+        background: rgba(255,255,255,.94);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(231,236,245,.8);
+    }
+
+    .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        color: white;
+
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #173f9e
+        );
+
+        box-shadow: 0 8px 20px rgba(37,99,235,.25);
+    }
+
+    .brand-name {
+        font-weight: 800;
+        letter-spacing: -.5px;
+        color: var(--navy);
+        font-size: 1.2rem;
+    }
+
+    .nav-link {
+        color: #475467 !important;
+        font-weight: 600;
+        margin: 0 5px;
+    }
+
+    .nav-link:hover {
+        color: var(--primary) !important;
+    }
+
+    .btn-main {
+        background: var(--primary);
+        color: white;
+        border: 0;
+        padding: 12px 21px;
+        border-radius: 11px;
+        font-weight: 700;
+        box-shadow: 0 9px 24px rgba(37,99,235,.20);
+        transition: .25s ease;
+    }
+
+    .btn-main:hover {
+        background: var(--primary-dark);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-main {
+        border: 1px solid #cfd8ea;
+        color: var(--navy);
+        padding: 12px 21px;
+        border-radius: 11px;
+        font-weight: 700;
+        background: white;
+        transition: .25s ease;
+    }
+
+    .btn-outline-main:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    /* ================= LOGIN AREA ================= */
+
+    .login-section {
+        min-height: calc(100vh - 75px);
+        position: relative;
+        overflow: hidden;
+
+        background:
+            radial-gradient(
+                circle at 85% 20%,
+                rgba(37,99,235,.13),
+                transparent 27%
+            ),
+            radial-gradient(
+                circle at 10% 80%,
+                rgba(20,148,71,.08),
+                transparent 25%
+            ),
+            linear-gradient(
+                180deg,
+                #f8fbff 0%,
+                #ffffff 100%
+            );
+
+        display: flex;
+        align-items: center;
+    }
+
+    /* AI grid */
+
+    .ai-grid {
+        position: absolute;
+        inset: 0;
+
+        background-image:
+            linear-gradient(
+                rgba(37,99,235,.045) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                90deg,
+                rgba(37,99,235,.045) 1px,
+                transparent 1px
+            );
+
+        background-size: 38px 38px;
+
+        mask-image:
+            linear-gradient(
+                to bottom,
+                black,
+                transparent 90%
+            );
+
+        pointer-events: none;
+    }
+
+    /* Decorative circles */
+
+    .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .orb-one {
+        width: 320px;
+        height: 320px;
+
+        right: -80px;
+        top: 80px;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(37,99,235,.16),
+                transparent 68%
+            );
+
+        animation: orbFloat 7s ease-in-out infinite;
+    }
+
+    .orb-two {
+        width: 250px;
+        height: 250px;
+
+        left: -90px;
+        bottom: -30px;
+
+        background:
+            radial-gradient(
+                circle,
+                rgba(20,148,71,.11),
+                transparent 68%
+            );
+
+        animation: orbFloat 9s ease-in-out infinite reverse;
+    }
+
+    @keyframes orbFloat {
+
+        0%,100% {
+            transform: translate3d(0,0,0) scale(1);
+        }
+
+        50% {
+            transform: translate3d(15px,-18px,0) scale(1.08);
+        }
+    }
+
+    /* ================= LOGIN CONTAINER ================= */
+
+    .login-wrapper {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .login-card {
+
+        background: rgba(255,255,255,.96);
+
+        border: 1px solid var(--border);
+
+        border-radius: 24px;
+
+        padding: 42px;
+
+        box-shadow:
+            0 25px 70px rgba(20,40,90,.13);
+
+        position: relative;
+
+        overflow: hidden;
+
+        transition: .3s ease;
+    }
+
+    .login-card:hover {
+        box-shadow:
+            0 30px 80px rgba(20,40,90,.16);
+    }
+
+    /* Blue animated line */
+
+    .login-card::before {
+
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: -110%;
+
+        width: 70%;
+        height: 2px;
+
+        background:
+            linear-gradient(
+                90deg,
+                transparent,
+                #2563eb,
+                transparent
+            );
+
+        animation: cardSweep 5s linear infinite;
+    }
+
+    @keyframes cardSweep {
+
+        0% {
+            left: -110%;
+        }
+
+        35%,100% {
+            left: 130%;
+        }
+    }
+
+    /* ================= LOGO ================= */
+
+    .login-logo {
+
+        width: 76px;
+        height: 76px;
+
+        margin: 0 auto 20px;
+
+        border-radius: 22px;
+
+        display: grid;
+        place-items: center;
+
+        color: white;
+
+        font-size: 2rem;
+
+        background:
+            linear-gradient(
+                135deg,
+                #2563eb,
+                #173f9e
+            );
+
+        box-shadow:
+            0 15px 35px rgba(37,99,235,.28);
+
+        position: relative;
+    }
+
+    .login-logo::before {
+
+        content: "";
+
+        position: absolute;
+
+        inset: -9px;
+
+        border: 1px solid rgba(37,99,235,.20);
+
+        border-radius: 26px;
+
+        animation: logoPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+
+        0%,100% {
+            transform: scale(1);
+            opacity: .5;
+        }
+
+        50% {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+    }
+
+    /* ================= TEXT ================= */
+
+    .login-title {
+
+        color: var(--navy);
+
+        font-weight: 800;
+
+        letter-spacing: -1.2px;
+
+        font-size: 2rem;
+
+        margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+
+        color: var(--muted);
+
+        line-height: 1.6;
+
+        font-size: .95rem;
+
+        margin-bottom: 30px;
+    }
+
+    .eyebrow {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        padding: 7px 12px;
+
+        border-radius: 100px;
+
+        background: #eaf2ff;
+
+        color: #1d4ed8;
+
+        font-size: .78rem;
+
+        font-weight: 800;
+
+        margin-bottom: 15px;
+    }
+
+    /* ================= FORM ================= */
+
+    .form-label {
+
+        color: var(--navy);
+
+        font-weight: 700;
+
+        font-size: .9rem;
+
+        margin-bottom: 8px;
+    }
+
+    .input-group-custom {
+
+        position: relative;
+    }
+
+    .input-icon {
+
+        position: absolute;
+
+        left: 15px;
+
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        color: #8b9ab5;
+
+        font-size: 1.05rem;
+
+        z-index: 5;
+    }
+
+    .form-control {
+
+        height: 52px;
+
+        border-radius: 12px;
+
+        border: 1px solid #dce3ef;
+
+        padding-left: 45px;
+
+        padding-right: 45px;
+
+        color: var(--text);
+
+        font-family: "Work Sans", sans-serif;
+
+        transition: .2s ease;
+    }
+
+    .form-control:focus {
+
+        border-color: var(--primary);
+
+        box-shadow:
+            0 0 0 4px rgba(37,99,235,.09);
+
+    }
+
+    .password-toggle {
+
+        position: absolute;
+
+        right: 15px;
+
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        border: 0;
+
+        background: transparent;
+
+        color: #8b9ab5;
+
+        z-index: 5;
+
+        cursor: pointer;
+    }
+
+    .password-toggle:hover {
+        color: var(--primary);
+    }
+
+    /* ================= OPTIONS ================= */
+
+    .login-options {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin: 15px 0 23px;
+
+        font-size: .86rem;
+    }
+
+    .form-check-label {
+
+        color: var(--muted);
+
+        cursor: pointer;
+    }
+
+    .form-check-input:checked {
+
+        background-color: var(--primary);
+
+        border-color: var(--primary);
+    }
+
+    .forgot-link {
+
+        color: var(--primary);
+
+        text-decoration: none;
+
+        font-weight: 700;
+    }
+
+    .forgot-link:hover {
+        color: var(--primary-dark);
+    }
+
+    /* ================= LOGIN BUTTON ================= */
+
+    .login-btn {
+
+        width: 100%;
+
+        height: 53px;
+
+        border: 0;
+
+        border-radius: 12px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #2563eb,
+                #173f9e
+            );
+
+        color: white;
+
+        font-weight: 800;
+
+        font-size: .98rem;
+
+        box-shadow:
+            0 10px 25px rgba(37,99,235,.22);
+
+        transition: .25s ease;
+    }
+
+    .login-btn:hover {
+
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 14px 30px rgba(37,99,235,.30);
+
+        color: white;
+    }
+
+    /* ================= REGISTER ================= */
+
+    .register-text {
+
+        text-align: center;
+
+        color: var(--muted);
+
+        font-size: .9rem;
+
+        margin-top: 23px;
+
+        padding-top: 20px;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .register-text a {
+
+        color: var(--primary);
+
+        text-decoration: none;
+
+        font-weight: 800;
+    }
+
+    .register-text a:hover {
+        color: var(--primary-dark);
+    }
+
+    /* ================= SECURITY INFO ================= */
+
+    .security-box {
+
+        margin-top: 25px;
+
+        padding: 13px 15px;
+
+        border-radius: 12px;
+
+        background: #f8fbff;
+
+        border: 1px solid #e2eafb;
+
+        display: flex;
+
+        gap: 10px;
+
+        align-items: flex-start;
+
+        color: #667085;
+
+        font-size: .78rem;
+
+        line-height: 1.5;
+    }
+
+    .security-box i {
+
+        color: var(--success);
+
+        font-size: 1rem;
+
+        margin-top: 2px;
+    }
+
+    /* ================= RIGHT VISUAL ================= */
+
+    .visual-area {
+
+        padding-left: 30px;
+
+        position: relative;
+    }
+
+    .visual-title {
+
+        color: var(--navy);
+
+        font-size: 2.7rem;
+
+        font-weight: 850;
+
+        letter-spacing: -1.8px;
+
+        line-height: 1.05;
+
+        margin-bottom: 18px;
+    }
+
+    .visual-title span {
+        color: var(--primary);
+    }
+
+    .visual-text {
+
+        color: var(--muted);
+
+        line-height: 1.75;
+
+        max-width: 520px;
+
+        margin-bottom: 28px;
+    }
+
+    /* AI pipeline */
+
+    .pipeline-card {
+
+        background: white;
+
+        border: 1px solid var(--border);
+
+        border-radius: 20px;
+
+        padding: 24px;
+
+        max-width: 480px;
+
+        box-shadow:
+            0 20px 55px rgba(20,40,90,.10);
+    }
+
+    .pipeline-header {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        margin-bottom: 20px;
+    }
+
+    .pipeline-icon {
+
+        width: 48px;
+        height: 48px;
+
+        border-radius: 13px;
+
+        display: grid;
+        place-items: center;
+
+        background: #eaf2ff;
+
+        color: var(--primary);
+
+        font-size: 1.3rem;
+    }
+
+    .pipeline-header strong {
+        color: var(--navy);
+    }
+
+    .pipeline-header small {
+        color: var(--muted);
+    }
+
+    .pipeline-step {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        padding: 13px 15px;
+
+        border-radius: 11px;
+
+        background: #f7f9fc;
+
+        border: 1px solid #edf1f7;
+
+        color: var(--navy);
+
+        font-weight: 600;
+
+        font-size: .88rem;
+
+        margin-bottom: 8px;
+    }
+
+    .pipeline-step i {
+        color: var(--primary);
+    }
+
+    .pipeline-arrow {
+
+        text-align: center;
+
+        color: #a0aec0;
+
+        height: 8px;
+
+        line-height: 8px;
+
+        margin-bottom: 8px;
+    }
+
+    /* Floating chips */
+
+    .ai-chip {
+
+        position: absolute;
+
+        background: rgba(255,255,255,.95);
+
+        border: 1px solid #dbe5f5;
+
+        box-shadow:
+            0 15px 35px rgba(20,40,90,.12);
+
+        border-radius: 12px;
+
+        padding: 9px 13px;
+
+        font-size: .76rem;
+
+        font-weight: 800;
+
+        color: #172033;
+
+        backdrop-filter: blur(10px);
+
+        animation: chipFloat 4s ease-in-out infinite;
+    }
+
+    .ai-chip i {
+
+        color: #2563eb;
+
+        margin-right: 5px;
+    }
+
+    .chip-1 {
+        right: -10px;
+        top: 8%;
+    }
+
+    .chip-2 {
+        left: -20px;
+        bottom: 13%;
+
+        animation-delay: 1.2s;
+    }
+
+    @keyframes chipFloat {
+
+        0%,100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-9px);
+        }
+    }
+
+    /* ================= FOOTER ================= */
+
+    .login-footer {
+
+        text-align: center;
+
+        color: #8b98ad;
+
+        font-size: .76rem;
+
+        margin-top: 22px;
+    }
+
+    /* ================= ANIMATION ================= */
+
+    .fade-up {
+
+        animation:
+            fadeUp .7s ease both;
+    }
+
+    @keyframes fadeUp {
+
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 991px) {
+
+        .login-section {
+            padding: 60px 0;
+        }
+
+        .visual-area {
+            padding-left: 0;
+            margin-top: 30px;
+        }
+
+        .visual-title {
+            font-size: 2.2rem;
+        }
+
+        .chip-1,
+        .chip-2 {
+            display: none;
+        }
+    }
+
+    @media (max-width: 576px) {
+
+        .login-card {
+            padding: 28px 22px;
+            border-radius: 20px;
+        }
+
+        .login-title {
+            font-size: 1.7rem;
+        }
+
+        .login-options {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .visual-area {
+            display: none;
+        }
+
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+
+<div class="container py-2">
+
+    <a class="navbar-brand d-flex align-items-center gap-2"
+       href="{% url 'indexpage' %}">
+
+        <span class="brand-mark">
+            <i class="bi bi-shield-check"></i>
+        </span>
+
+        <span class="brand-name">
+            LegalMetriX
+        </span>
+
+    </a>
+
+    <div class="ms-auto">
+
+        <a href="{% url 'indexpage' %}"
+           class="btn btn-outline-main">
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</nav>
+
+<!-- ================= LOGIN SECTION ================= -->
+
+<section class="login-section">
+
+
+<div class="ai-grid"></div>
+
+<div class="hero-orb orb-one"></div>
+
+<div class="hero-orb orb-two"></div>
+
+
+<div class="container login-wrapper">
+
+    <div class="row align-items-center g-5">
+
+
+        <!-- ================= LOGIN CARD ================= -->
+
+        <div class="col-lg-5 fade-up">
+
+            <div class="login-card">
+
+                <div class="text-center">
+
+                    <div class="login-logo">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div class="eyebrow">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        SECURE ACCESS
+
+                    </div>
+
+                    <h1 class="login-title">
+
+                        Welcome Back
+
+                    </h1>
+
+                    <p class="login-subtitle">
+
+                        Sign in to continue with
+
+                        <strong>LegalMetriX</strong>
+
+                        packaged commodity verification.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Django Messages -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="alert alert-danger rounded-3">
+
+                            <i class="bi bi-exclamation-circle me-2"></i>
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <!-- LOGIN FORM -->
+
+                <form method="POST" action="{% url 'user_login_validation' %}">
+
+                    {% csrf_token %}
+
+
+                    <!-- EMAIL -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Email Address
+
+                        </label>
+
+                        <div class="input-group-custom">
+
+                            <i class="bi bi-envelope input-icon"></i>
+
+                            <input
+
+                                type="email"
+
+                                name="email"
+
+                                class="form-control"
+
+                                placeholder="Enter your email address"
+
+                                required
+
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="mb-2">
+
+                        <label class="form-label">
+
+                            Password
+
+                        </label>
+
+                        <div class="input-group-custom">
+
+                            <i class="bi bi-lock input-icon"></i>
+
+                            <input
+
+                                type="password"
+
+                                name="password"
+
+                                id="password"
+
+                                class="form-control"
+
+                                placeholder="Enter your password"
+
+                                required
+
+                            >
+
+                            <button
+
+                                type="button"
+
+                                class="password-toggle"
+
+                                onclick="togglePassword()">
+
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPTIONS -->
+
+                    <div class="login-options">
+
+                        <div class="form-check">
+
+                            <input
+
+                                class="form-check-input"
+
+                                type="checkbox"
+
+                                id="remember"
+
+                            >
+
+                            <label
+
+                                class="form-check-label"
+
+                                for="remember">
+
+                                Remember me
+
+                            </label>
+
+                        </div>
+
+                        <a href="#"
+
+                           class="forgot-link">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button type="submit"
+
+                            class="login-btn">
+
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                        Login to LegalMetriX
+
+                    </button>
+
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <div class="register-text">
+
+                    Don't have an account?
+
+                    <a href="{% url 'user_register' %}">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div class="security-box">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <span>
+
+                        Your login information is handled through
+
+                        the application's secure authentication system.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="login-footer">
+
+                © 2026 LegalMetriX · Academic Project
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <div class="col-lg-7 fade-up">
+
+            <div class="visual-area">
+
+                <div class="ai-chip chip-1">
+
+                    <i class="bi bi-cpu"></i>
+
+                    AI Analysis
+
+                </div>
+
+                <div class="ai-chip chip-2">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Compliance Check
+
+                </div>
+
+
+                <div class="eyebrow">
+
+                    <i class="bi bi-stars"></i>
+
+                    AI • OCR • COMPLIANCE
+
+                </div>
+
+
+                <h2 class="visual-title">
+
+                    Verify product labels
+
+                    <span>smarter.</span>
+
+                </h2>
+
+
+                <p class="visual-text">
+
+                    LegalMetriX helps extract important information
+
+                    from packaged product labels and performs a
+
+                    preliminary verification using OCR, image
+
+                    processing and predefined compliance rules.
+
+                </p>
+
+
+                <!-- PIPELINE -->
+
+                <div class="pipeline-card">
+
+                    <div class="pipeline-header">
+
+                        <div class="pipeline-icon">
+
+                            <i class="bi bi-diagram-3"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong class="d-block">
+
+                                LegalMetriX AI Pipeline
+
+                            </strong>
+
+                            <small>
+
+                                Automated label verification
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pipeline-step">
+
+                        <i class="bi bi-camera"></i>
+
+                        Product Label Image
+
+                    </div>
+
+                    <div class="pipeline-arrow">
+
+                        <i class="bi bi-arrow-down"></i>
+
+                    </div>
+
+
+                    <div class="pipeline-step">
+
+                        <i class="bi bi-magic"></i>
+
+                        Image Pre-processing
+
+                    </div>
+
+                    <div class="pipeline-arrow">
+
+                        <i class="bi bi-arrow-down"></i>
+
+                    </div>
+
+
+                    <div class="pipeline-step">
+
+                        <i class="bi bi-file-earmark-text"></i>
+
+                        OCR Text Extraction
+
+                    </div>
+
+                    <div class="pipeline-arrow">
+
+                        <i class="bi bi-arrow-down"></i>
+
+                    </div>
+
+
+                    <div class="pipeline-step">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Compliance Result
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<script>
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const eyeIcon =
+            document.getElementById("eyeIcon");
+
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            eyeIcon.classList.remove("bi-eye");
+
+            eyeIcon.classList.add("bi-eye-slash");
+
+        }
+
+        else {
+
+            password.type = "password";
+
+            eyeIcon.classList.remove("bi-eye-slash");
+
+            eyeIcon.classList.add("bi-eye");
+
+        }
+
+    }
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

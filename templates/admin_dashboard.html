@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LEGALMETRIX | Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:"Work Sans", sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 22px 15px;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 700;
+            padding: 5px 15px 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #3b82f6;
+        }
+
+        .admin-label {
+            font-size: 11px;
+            color: #9ca3af;
+            padding: 0 15px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a i {
+            font-size: 17px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            right: 15px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           TOP NAVBAR
+        ========================= */
+
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification {
+            position: relative;
+            font-size: 20px;
+            color: #4b5563;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -7px;
+            background: #ef4444;
+            color: white;
+            font-size: 9px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .profile-info {
+            line-height: 18px;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            font-weight: 650;
+            margin-bottom: 5px;
+        }
+
+        .welcome p {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-title {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .stat-footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           PANELS
+        ========================= */
+
+        .panel {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .view-all {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table {
+            margin: 0;
+        }
+
+        .table th {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            background: #f9fafb;
+            padding: 14px 20px;
+            white-space: nowrap;
+            color:black;
+        }
+
+        .table td {
+            font-size: 13px;
+            padding: 15px 20px;
+            vertical-align: middle;
+             color:black;
+        }
+
+        .product-name {
+            font-weight: 600;
+        }
+
+        .product-sub {
+            font-size: 11px;
+            color: #9ca3af;
+             color:blue;
+        }
+
+        /* =========================
+           BADGES
+        ========================= */
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-warning {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-info {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 6px;
+            color: #4b5563;
+        }
+
+        .action-btn:hover {
+            background: #f3f4f6;
+        }
+
+        /* =========================
+           BOTTOM PANELS
+        ========================= */
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eff6ff;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+
+        .activity-text {
+            font-size: 13px;
+        }
+
+        .activity-time {
+            color: #9ca3af;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                font-size: 0;
+                text-align: center;
+                padding: 5px 0 25px;
+            }
+
+            .brand span {
+                font-size: 22px;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 12px;
+            }
+
+            .sidebar a span,
+            .admin-label {
+                display: none;
+            }
+
+            .logout {
+                left: 8px;
+                right: 8px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+    <div class="brand">
+        LEGAL<span>METRIX</span>
+    </div>
+
+    <div class="admin-label">
+        Administration
+    </div>
+
+    <a href="{% url 'admin_dashboard' %}" class="active">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="">
+        <i class="bi bi-box-seam"></i>
+        <span>Products</span>
+    </a>
+
+    <a href="">
+        <i class="bi bi-card-text"></i>
+        <span>OCR Results</span>
+    </a>
+
+  
+    <a href="#">
+        <i class="bi bi-file-earmark-bar-graph"></i>
+        <span>Reports</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-clock-history"></i>
+        <span>History</span>
+    </a>
+
+    <a href="{% url 'view_users' %}">
+        <i class="bi bi-people"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-gear"></i>
+        <span>Settings</span>
+    </a>
+
+    <div class="logout">
+        <a href="{% url 'logout_view' %}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div class="page-title">
+            Admin Dashboard
+        </div>
+
+        <div class="top-right">
+
+            <div class="notification">
+                <i class="bi bi-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-img">
+                    A
+                </div>
+
+                <div class="profile-info">
+                    <div class="profile-name">
+                        Admin
+                    </div>
+
+                    <div class="profile-role">
+                        Administrator
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <h2>Dashboard</h2>
+
+            <p>
+                Monitor product verification and compliance activities.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             STAT CARDS
+        ================================================== -->
+
+        <div class="row g-3">
+
+            <!-- Total Products -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <div class="stat-title">
+                                Total Products
+                            </div>
+
+                            <div class="stat-number">
+                                {{ total_product }}
+                            </div>
+                        </div>
+
+                        <div class="stat-icon icon-blue">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-footer">
+                        Products processed by the system
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- OCR Completed -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <div class="stat-title">
+                                OCR Completed
+                            </div>
+
+                            <div class="stat-number">
+                            {{ total_completed_ocr }}
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-green">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-footer">
+                        Product images successfully processed
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pending -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <div class="stat-title">
+                                Pending Verification
+                            </div>
+
+                            <div class="stat-number">
+                                {{ total_pending_ocr }}
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-orange">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-footer">
+                        Products awaiting verification
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Issues -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <div class="stat-title">
+                                Total Users
+                            </div>
+
+                            <div class="stat-number">
+                                {{ total_user }}
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-red">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-footer">
+                        Products requiring attention
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RECENT PRODUCTS
+        ================================================== -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <div class="panel-title">
+                    Recent Product Verifications
+                </div>
+
+                <a href="" class="view-all">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>PRODUCT</th>
+
+                        <th>OCR STATUS</th>
+
+                        <th>COMPLIANCE</th>
+
+                        <th>DATE</th>
+
+                        <th>Compliance score</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <!-- Product 1 -->
+                        {% if product %}
+                    <tr>
+                        {% for p in product %}
+                        <td>
+
+                            <div class="product-name">
+                               {{ p.product_name  }}
+                            </div>
+
+                            <div class="product-sub">
+                               {{ p.brand }}
+                            </div>
+
+                        </td>
+
+                        <td>
+                            <span class="status status-success">
+                                {{ p.ocr_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status status-success">
+                               {{ p.compliance_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                           {{ p.created_at }}
+                        </td>
+
+                        <td>
+                            
+                           {{ p.compliance_score }}
+
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+
+                </table>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             BOTTOM SECTION
+        ================================================== -->
+
+     
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+

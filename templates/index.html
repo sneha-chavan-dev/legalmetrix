@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalMetriX | Packaged Commodity Compliance</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #173f9e;
+            --navy: #0b1736;
+            --text: #172033;
+            --muted: #667085;
+            --soft: #f5f8ff;
+            --border: #e7ecf5;
+            --success: #149447;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family:"Work Sans", sans-serif;
+            color: var(--text);
+            background: #fff;
+        }
+
+
+        h1{
+            font-family:"Work Sans", sans-serif;
+        }
+        .navbar {
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(231,236,245,.8);
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #173f9e);
+            box-shadow: 0 8px 20px rgba(37,99,235,.25);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            letter-spacing: -.5px;
+            color: var(--navy);
+        }
+
+        .nav-link {
+            color: #475467 !important;
+            font-weight: 600;
+            margin: 0 5px;
+            font-family:"Work Sans", sans-serif;
+        }
+
+        .nav-link:hover { color: var(--primary) !important; }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: 0;
+            padding: 12px 21px;
+            border-radius: 11px;
+            font-weight: 700;
+            box-shadow: 0 9px 24px rgba(37,99,235,.2);
+            font-family:"Work Sans", sans-serif;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .btn-outline-main {
+            border: 1px solid #cfd8ea;
+            color: var(--navy);
+            padding: 12px 21px;
+            border-radius: 11px;
+            font-weight: 700;
+            background: white;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 105px 0 90px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(37,99,235,.13), transparent 27%),
+                radial-gradient(circle at 10% 80%, rgba(20,148,71,.08), transparent 25%),
+                linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border: 1px solid rgba(37,99,235,.08);
+            border-radius: 50%;
+            right: -170px;
+            top: 40px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 100px;
+            background: #eaf2ff;
+            color: #1d4ed8;
+            font-size: .83rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: .98;
+            font-weight: 850;
+            letter-spacing: -3px;
+            color: var(--navy);
+            max-width: 760px;
+            font-family:"Work Sans", sans-serif;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-copy {
+            font-size: 1.12rem;
+            line-height: 1.75;
+            color: var(--muted);
+            max-width: 670px;
+            margin: 25px 0 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card {
+            position: relative;
+            border-radius: 24px;
+            background: white;
+            padding: 22px;
+            box-shadow: 0 25px 70px rgba(20,40,90,.13);
+            border: 1px solid var(--border);
+             font-family:"Work Sans", sans-serif;
+        }
+
+        .scan-window {
+            min-height: 390px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #edf4ff, #f9fbff);
+            border: 1px dashed #b9c9e8;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .scan-box {
+            width: 72%;
+            height: 72%;
+            border-radius: 16px;
+            border: 2px solid #2563eb;
+            position: relative;
+            background:
+                linear-gradient(90deg, transparent 48%, rgba(37,99,235,.04) 48%),
+                white;
+            box-shadow: 0 18px 45px rgba(37,99,235,.13);
+            padding: 24px;
+        }
+
+        .scan-box::before,
+        .scan-box::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-color: #2563eb;
+            border-style: solid;
+        }
+
+        .scan-box::before {
+            left: -2px; top: -2px;
+            border-width: 3px 0 0 3px;
+            border-radius: 12px 0 0 0;
+        }
+
+        .scan-box::after {
+            right: -2px; bottom: -2px;
+            border-width: 0 3px 3px 0;
+            border-radius: 0 0 12px 0;
+        }
+
+        .fake-label {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #0b1736 0 20%, #fff 20%);
+            padding: 75px 17px 15px;
+            color: #344054;
+        }
+
+        .fake-label strong {
+            display: block;
+            color: #0b1736;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .fake-line {
+            height: 8px;
+            background: #e7ecf5;
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        .scan-status {
+            position: absolute;
+            bottom: 17px;
+            left: 17px;
+            right: 17px;
+            background: rgba(255,255,255,.96);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(20,40,90,.08);
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #18a957;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 7px;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-soft {
+            background: var(--soft);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 850;
+            letter-spacing: -1.5px;
+            color: var(--navy);
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 680px;
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: #fff;
+            transition: .25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 45px rgba(20,40,90,.09);
+        }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: #eaf2ff;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h5 {
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
+
+        .workflow {
+            display: flex;
+            gap: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .workflow-step {
+            width: 145px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .workflow-step:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            right: -18px;
+            top: 25px;
+            color: #9aa8c0;
+            font-size: 1.3rem;
+        }
+
+        .step-number {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 13px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid #d8e5ff;
+            font-weight: 800;
+        }
+
+        .workflow-step strong {
+            font-size: .9rem;
+            color: var(--navy);
+        }
+
+        .compliance-card {
+            background: var(--navy);
+            color: white;
+            border-radius: 28px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compliance-card::after {
+            content: "✓";
+            position: absolute;
+            font-size: 250px;
+            line-height: 1;
+            right: -15px;
+            bottom: -65px;
+            color: rgba(255,255,255,.035);
+            font-weight: 900;
+        }
+
+        .check-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 16px 0;
+            color: #d9e3f6;
+        }
+
+        .check-row i {
+            color: #55d98d;
+        }
+
+        .stats {
+            margin-top: -1px;
+            padding: 22px 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px 15px;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat:last-child { border-right: 0; }
+
+        .stat strong {
+            display: block;
+            color: var(--navy);
+            font-size: 1.25rem;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .disclaimer {
+            background: #fff8e7;
+            border: 1px solid #f5df9d;
+            color: #6d5718;
+            border-radius: 14px;
+            padding: 17px 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #071128;
+            color: #c8d1e2;
+            padding: 55px 0 25px;
+        }
+
+        footer .brand-name { color: white; }
+
+        footer a {
+            color: #c8d1e2;
+            text-decoration: none;
+        }
+
+        footer a:hover { color: white; }
+
+        .fade-up {
+            animation: fadeUp .7s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 991px) {
+            .hero { padding: 70px 0; }
+            .hero-card { margin-top: 35px; }
+            .stat { border-right: 0; border-bottom: 1px solid var(--border); }
+            .stat:last-child { border-bottom: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { letter-spacing: -2px; }
+            .workflow-step:not(:last-child)::after { display: none; }
+            .compliance-card { padding: 30px; }
+        }
+    
+        /* ===== AI VISUAL EFFECTS ===== */
+        .ai-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(37,99,235,.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37,99,235,.045) 1px, transparent 1px);
+            background-size: 38px 38px;
+            mask-image: linear-gradient(to bottom, black, transparent 90%);
+            pointer-events: none;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            pointer-events: none;
+        }
+
+        .orb-one {
+            width: 280px; height: 280px;
+            right: 7%; top: 12%;
+            background: radial-gradient(circle, rgba(37,99,235,.18), transparent 68%);
+            animation: orbFloat 7s ease-in-out infinite;
+        }
+
+        .orb-two {
+            width: 220px; height: 220px;
+            left: -70px; bottom: 5%;
+            background: radial-gradient(circle, rgba(20,148,71,.12), transparent 68%);
+            animation: orbFloat 9s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbFloat {
+            0%,100% { transform: translate3d(0,0,0) scale(1); }
+            50% { transform: translate3d(15px,-18px,0) scale(1.08); }
+        }
+
+        .ai-chip {
+            position: absolute;
+            z-index: 5;
+            background: rgba(255,255,255,.94);
+            border: 1px solid #dbe5f5;
+            box-shadow: 0 15px 35px rgba(20,40,90,.12);
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: .76rem;
+            font-weight: 800;
+            color: #172033;
+            backdrop-filter: blur(10px);
+            animation: chipFloat 4s ease-in-out infinite;
+        }
+
+        .ai-chip i { color: #2563eb; margin-right: 5px; }
+        .chip-1 { right: 2%; top: 8%; }
+        .chip-2 { left: 1%; bottom: 18%; animation-delay: 1.2s; }
+        .chip-3 { right: 7%; bottom: 5%; animation-delay: 2.1s; }
+
+        @keyframes chipFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
+        }
+
+        .scan-line {
+            position: absolute;
+            z-index: 3;
+            left: 13%;
+            right: 13%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #37a4ff, #2563eb, #37a4ff, transparent);
+            box-shadow: 0 0 18px #2563eb, 0 0 38px rgba(37,99,235,.6);
+            animation: scan 3.1s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0%,100% { top: 18%; opacity: 0; }
+            12% { opacity: 1; }
+            48% { top: 78%; opacity: 1; }
+            65% { opacity: 0; }
+        }
+
+        .scan-corner {
+            position: absolute;
+            z-index: 4;
+            width: 38px;
+            height: 38px;
+            border: 3px solid #2563eb;
+            filter: drop-shadow(0 0 7px rgba(37,99,235,.5));
+            animation: cornerPulse 2s ease-in-out infinite;
+        }
+
+        .corner-tl { left: 13%; top: 14%; border-right:0; border-bottom:0; border-radius:10px 0 0 0; }
+        .corner-tr { right: 13%; top: 14%; border-left:0; border-bottom:0; border-radius:0 10px 0 0; }
+        .corner-bl { left: 13%; bottom: 14%; border-right:0; border-top:0; border-radius:0 0 0 10px; }
+        .corner-br { right: 13%; bottom: 14%; border-left:0; border-top:0; border-radius:0 0 10px 0; }
+
+        @keyframes cornerPulse {
+            0%,100% { opacity:.55; }
+            50% { opacity:1; }
+        }
+
+        .ai-core {
+            width: 86px;
+            height: 86px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            position: relative;
+            background: radial-gradient(circle at 35% 30%, #65b8ff, #2563eb 45%, #102d78 100%);
+            box-shadow: 0 0 0 8px rgba(37,99,235,.08), 0 0 45px rgba(37,99,235,.35);
+            animation: corePulse 2.5s ease-in-out infinite;
+        }
+
+        .ai-core::before, .ai-core::after {
+            content: "";
+            position: absolute;
+            inset: -11px;
+            border: 1px solid rgba(37,99,235,.3);
+            border-radius: 50%;
+            animation: ringSpin 5s linear infinite;
+        }
+
+        .ai-core::after {
+            inset: -20px;
+            border-style: dashed;
+            animation-duration: 9s;
+            animation-direction: reverse;
+        }
+
+        .ai-core i {
+            color: white;
+            font-size: 2rem;
+            z-index: 2;
+        }
+
+        @keyframes corePulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes ringSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .neural-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .neural-dots span {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #2563eb;
+            animation: dotWave 1.1s ease-in-out infinite;
+        }
+
+        .neural-dots span:nth-child(2) { animation-delay: .15s; }
+        .neural-dots span:nth-child(3) { animation-delay: .3s; }
+        .neural-dots span:nth-child(4) { animation-delay: .45s; }
+        .neural-dots span:nth-child(5) { animation-delay: .6s; }
+
+        @keyframes dotWave {
+            0%,100% { transform: translateY(0); opacity:.35; }
+            50% { transform: translateY(-7px); opacity:1; }
+        }
+
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2563eb, transparent);
+            animation: cardSweep 5s linear infinite;
+        }
+
+        @keyframes cardSweep {
+            0% { left: -110%; }
+            35%,100% { left: 130%; }
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border-radius: 100px;
+            background: #ecfdf3;
+            color: #08763a;
+            font-size: .72rem;
+            font-weight: 800;
+        }
+
+        .live-badge span {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #18a957;
+            animation: livePulse 1.3s infinite;
+        }
+
+        @keyframes livePulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(24,169,87,.35); }
+            50% { box-shadow: 0 0 0 6px rgba(24,169,87,0); }
+        }
+
+        .typing-line {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #2563eb;
+            width: 0;
+            animation: typing 3.5s steps(34,end) infinite;
+        }
+
+        @keyframes typing {
+            0%,10% { width:0; }
+            55%,75% { width:100%; }
+            95%,100% { width:0; }
+        }
+
+        .tech-pill {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .tech-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37,99,235,.12);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container py-2">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
+            <span class="brand-name">LegalMetriX</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#workflow">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#compliance">Compliance</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0" style="font-family:"Work Sans", sans-serif;">
+                    <a class="btn btn-main" href="{% url 'admin_login' %}">
+                        <i class="bi bi-arrow me-1"></i> ADMIN LOG IN
+                    </a>
+                </li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0" style="font-family:"Work Sans", sans-serif;">
+                    <a class="btn btn-main" href="{% url 'user_login' %}">
+                        <i class="bi bi-arrow me-1"></i> LOG IN
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="ai-grid"></div>
+    <div class="hero-orb orb-one"></div>
+    <div class="hero-orb orb-two"></div>
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7 fade-up">
+                <div class="eyebrow">
+                    <i class="bi bi-stars"></i>
+                    AI • OCR • Image Processing • Compliance Rules
+                </div>
+
+                <h1>
+                    Understand product labels.
+                    <span>Check them smarter.</span>
+                </h1>
+
+                <p class="hero-copy">
+                    LegalMetriX helps users perform the initial verification of
+                    packaged commodity labels by extracting important declarations,
+                    identifying missing or unclear information, and presenting a
+                    preliminary compliance result.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'upload_product' %}" class="btn btn-main btn-lg">
+                        <i class="bi bi-upload me-2"></i>Upload Product Label
+                    </a>
+                    <a href="#workflow" class="btn btn-outline-main btn-lg">
+                        See How It Works <i class="bi bi-arrow-down ms-1"></i>
+                    </a>
+                </div>
+
+                <div class="d-flex gap-4 flex-wrap mt-4 text-secondary small">
+                    <span><i class="bi bi-check-circle-fill text-success me-1"></i>OCR-based extraction</span>
+                    <span><i class="bi bi-check-circle-fill text-success me-1"></i>Rule-based checking</span>
+                    <span><i class="bi bi-check-circle-fill text-success me-1"></i>Inspection history</span>
+                </div>
+            </div>
+
+            <div class="col-lg-5 fade-up">
+                <div class="hero-card">
+                    <div class="ai-chip chip-1"><i class="bi bi-cpu"></i> AI Analysis</div>
+                    <div class="ai-chip chip-2"><i class="bi bi-search"></i> OCR Detecting</div>
+                    <div class="ai-chip chip-3"><i class="bi bi-shield-check"></i> Rule Check</div>
+                    <div class="scan-window">
+                        <div class="scan-line"></div>
+                        <div class="scan-corner corner-tl"></div>
+                        <div class="scan-corner corner-tr"></div>
+                        <div class="scan-corner corner-bl"></div>
+                        <div class="scan-corner corner-br"></div>
+                        <div class="scan-box">
+                            <div class="fake-label">
+                                <strong>PACKAGED PRODUCT</strong>
+                                <div class="fake-line"></div>
+                                <div class="fake-line" style="width:80%"></div>
+                                <div class="fake-line" style="width:62%"></div>
+                                <div class="fake-line" style="width:88%"></div>
+                                <div class="fake-line" style="width:72%"></div>
+                                <div class="fake-line" style="width:55%"></div>
+                            </div>
+                        </div>
+
+                        <div class="scan-status">
+                            <span><span class="status-dot"></span>AI label analysis active</span>
+                            <span class="live-badge"><span></span>LIVE</span>
+                        </div>
+                    <div class="neural-dots">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- QUICK STATS -->
+<section class="stats">
+    <div class="container">
+        <div class="row g-0">
+            <div class="col-6 col-lg-3 stat">
+                <strong>OCR</strong>
+                <span>Text Extraction</span>
+            </div>
+            <div class="col-6 col-lg-3 stat">
+                <strong>OpenCV</strong>
+                <span>Image Processing</span>
+            </div>
+            <div class="col-6 col-lg-3 stat">
+                <strong>Rules</strong>
+                <span>Compliance Checking</span>
+            </div>
+            <div class="col-6 col-lg-3 stat">
+                <strong>MySQL</strong>
+                <span>Inspection Records</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="eyebrow">CORE CAPABILITIES</div>
+            <h2 class="section-title">From product image to clear result</h2>
+            <p class="section-subtitle mx-auto">
+                The system follows the project workflow described in the synopsis:
+                image input, preprocessing, OCR, information extraction,
+                compliance checking, result generation and storage.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="bi bi-image"></i></div>
+                    <h5>Upload or Capture</h5>
+                    <p>Provide a packaged product label as an uploaded image or capture it using a camera-enabled device.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="bi bi-magic"></i></div>
+                    <h5>Image Pre-processing</h5>
+                    <p>Resize, crop and clean the image to help improve the quality of text recognition.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="bi bi-file-earmark-text"></i></div>
+                    <h5>OCR Extraction</h5>
+                    <p>Extract digital text from the product-label image using an OCR technology such as Tesseract.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="bi bi-list-check"></i></div>
+                    <h5>Declaration Detection</h5>
+                    <p>Identify manufacturer details, net quantity, MRP, dates and consumer-care information.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+                    <h5>Compliance Checking</h5>
+                    <p>Compare extracted information with predefined packaged-commodity compliance requirements.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="bi bi-file-earmark-pdf"></i></div>
+                    <h5>Reports & History</h5>
+                    <p>Generate a basic inspection report and store previous inspection records for later review.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="section section-soft" id="workflow">
+    <div class="container">
+        <div class="text-center">
+            <div class="eyebrow">SIMPLE WORKFLOW</div>
+            <h2 class="section-title">How LegalMetriX works</h2>
+            <p class="section-subtitle mx-auto">
+                A structured process designed to reduce repetitive manual checking.
+            </p>
+        </div>
+
+        <div class="workflow">
+            <div class="workflow-step">
+                <div class="step-number">01</div>
+                <strong>Product Image</strong>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">02</div>
+                <strong>Pre-processing</strong>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">03</div>
+                <strong>OCR</strong>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">04</div>
+                <strong>Information Extraction</strong>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">05</div>
+                <strong>Compliance Check</strong>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">06</div>
+                <strong>Result & Report</strong>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">07</div>
+                <strong>Dashboard</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="section" id="compliance">
+    <div class="container">
+        <div class="compliance-card">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="ai-core"><i class="bi bi-stars"></i></div>
+                    <div class="eyebrow" style="background:rgba(255,255,255,.1);color:#cfe0ff;">
+                        PRELIMINARY VERIFICATION
+                    </div>
+                    <h2 class="display-6 fw-bold mb-3">
+                        What can be checked?
+                    </h2>
+                    <p class="text-light opacity-75 lh-lg">
+                        LegalMetriX focuses on information that can be identified
+                        from packaged product labels and compared with predefined
+                        rules.
+                    </p>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="check-row"><i class="bi bi-check-circle-fill"></i>Manufacturer name & address</div>
+                            <div class="check-row"><i class="bi bi-check-circle-fill"></i>Net quantity</div>
+                            <div class="check-row"><i class="bi bi-check-circle-fill"></i>MRP</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="check-row"><i class="bi bi-check-circle-fill"></i>Manufacturing / expiry date</div>
+                            <div class="check-row"><i class="bi bi-check-circle-fill"></i>Consumer-care details</div>
+                            <div class="check-row"><i class="bi bi-check-circle-fill"></i>Other predefined declarations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0">
+                    <div class="bg-white text-dark rounded-4 p-4 position-relative">
+                        <div class="small text-secondary mb-2">Example result</div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <strong>Label Check</strong>
+                            <span class="badge text-bg-success">Preliminary</span>
+                        </div>
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between py-2">
+                                <span>Manufacturer</span><i class="bi bi-check-circle-fill text-success"></i>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span>Net Quantity</span><i class="bi bi-check-circle-fill text-success"></i>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span>MRP</span><i class="bi bi-check-circle-fill text-success"></i>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span>Consumer Care</span><i class="bi bi-exclamation-circle-fill text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT / TECHNOLOGY -->
+<section class="section section-soft" id="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="eyebrow">About</div>
+                <h2 class="section-title">ABOUT LEGAL MATRIX.</h2>
+                <p class="section-subtitle mt-3">
+                   LegalMetriX is a web-based system designed to assist in the initial verification of packaged product labels. It uses OCR and image processing to extract important information such as manufacturer details, net quantity, MRP, dates and consumer-care information from uploaded label images.
+
+The extracted details are checked against predefined compliance rules, and the system highlights available, missing or unclear information along with a simple compliance result. Inspection records can also be stored for future reference.
+
+The system aims to reduce manual effort and make preliminary label verification faster, systematic and easier to manage.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                   
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-card">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="icon-box mb-0"><i class="bi bi-diagram-3"></i></div>
+                        <div>
+                            <h5 class="mb-1 fw-bold">AI System Pipeline</h5>
+                            <span class="text-secondary small typing-line d-block">Analyzing packaged label data...</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 bg-light mb-2">
+                        <i class="bi bi-camera text-primary me-2"></i> Image Input
+                    </div>
+                    <div class="text-center text-secondary"><i class="bi bi-arrow-down"></i></div>
+                    <div class="p-3 rounded-3 bg-light mb-2">
+                        <i class="bi bi-cpu text-primary me-2"></i> Image Processing + OCR
+                    </div>
+                    <div class="text-center text-secondary"><i class="bi bi-arrow-down"></i></div>
+                    <div class="p-3 rounded-3 bg-light mb-2">
+                        <i class="bi bi-search text-primary me-2"></i> Declaration Extraction
+                    </div>
+                    <div class="text-center text-secondary"><i class="bi bi-arrow-down"></i></div>
+                    <div class="p-3 rounded-3 bg-light">
+                        <i class="bi bi-shield-check text-primary me-2"></i> Compliance Result + Report
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="container">
+        <div class="text-center">
+            <div class="eyebrow">READY TO CHECK?</div>
+            <h2 class="section-title">Start with a product label.</h2>
+            <p class="section-subtitle mx-auto mb-4">
+                Upload a packaged-product label and begin the preliminary verification process.
+            </p>
+            <a href="{% url 'upload_product' %}" class="btn btn-main btn-lg">
+                <i class="bi bi-shield-check me-2"></i>Start Verification
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="container pb-5">
+    <div class="disclaimer">
+        <strong><i class="bi bi-info-circle me-2"></i>Important:</strong>
+        LegalMetriX provides preliminary automated checking based on the
+        available product image and predefined rules. It does not replace final
+        legal verification or the decision of an authorized inspector.
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
+                    <span class="brand-name">LegalMetriX</span>
+                </div>
+                <p class="mb-0" style="max-width:560px;line-height:1.7;">
+                    AI-powered packaged commodity compliance verification system
+                    for preliminary label checking using image processing, OCR
+                    and predefined compliance rules.
+                </p>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h6 class="text-white fw-bold mb-3">Navigation</h6>
+                <div class="d-flex flex-column gap-2">
+                    <a href="#features">Features</a>
+                    <a href="#workflow">How It Works</a>
+                    <a href="#compliance">Compliance</a>
+                    <a href="#about">About</a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h6 class="text-white fw-bold mb-3">System</h6>
+                <div class="d-flex flex-column gap-2">
+                    <a href="{% url 'upload_product' %}">Check Label</a>
+                    <a href="" >Dashboard</a>
+                    <a href="">Inspection History</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+        <div class="small d-flex justify-content-between flex-wrap gap-2">
+            <span>© 2026 LegalMetriX. Academic Project.</span>
+            <span>Preliminary verification only.</span>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    // Lightweight scroll reveal: no library required.
+    const revealItems = document.querySelectorAll('.feature-card, .workflow-step, .compliance-card, .hero-card');
+    revealItems.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(16px)';
+        el.style.transition = 'opacity .65s ease, transform .65s ease';
+        el.style.transitionDelay = Math.min(i * 55, 330) + 'ms';
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(el => revealObserver.observe(el));
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

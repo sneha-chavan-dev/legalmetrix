@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analysis Result | LegalMetriX</title>
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        :root {
+
+            --primary: #2563eb;
+            --primary-dark: #173f9e;
+            --navy: #0b1736;
+            --text: #172033;
+            --muted: #667085;
+            --soft: #f5f8ff;
+            --border: #e7ecf5;
+
+            --success: #149447;
+            --warning: #d97706;
+            --danger: #dc2626;
+
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: "Work Sans", sans-serif;
+
+            background: #f6f8fc;
+
+            color: var(--text);
+
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-bottom: 1px solid var(--border);
+
+            padding: 15px 0;
+
+        }
+
+
+        .navbar-brand {
+
+            font-weight: 800;
+
+            font-size: 22px;
+
+            color: var(--navy);
+
+            text-decoration: none;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .brand-icon {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+
+            box-shadow:
+                0 8px 20px rgba(37, 99, 235, 0.25);
+
+        }
+
+
+        .nav-link {
+
+            color: #475467 !important;
+
+            font-weight: 600;
+
+            margin: 0 5px;
+
+        }
+
+
+        .nav-link:hover {
+
+            color: var(--primary) !important;
+
+        }
+
+
+        .btn-main {
+
+            background: var(--primary);
+
+            border: none;
+
+            color: white;
+
+            padding: 11px 19px;
+
+            border-radius: 10px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition: 0.25s;
+
+        }
+
+
+        .btn-main:hover {
+
+            background: var(--primary-dark);
+
+            color: white;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        .btn-outline-main {
+
+            border: 1px solid #cbd5e1;
+
+            background: white;
+
+            color: var(--text);
+
+            padding: 10px 18px;
+
+            border-radius: 10px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition: 0.25s;
+
+        }
+
+
+        .btn-outline-main:hover {
+
+            border-color: var(--primary);
+
+            color: var(--primary);
+
+            background: #f8fbff;
+
+        }
+
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+
+            background:
+
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(37, 99, 235, 0.13),
+                    transparent 28%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #f8fbff,
+                    #eef5ff
+                );
+
+            border-bottom: 1px solid var(--border);
+
+            padding: 55px 0 45px;
+
+        }
+
+
+        .breadcrumb-text {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .breadcrumb-text a {
+
+            color: var(--primary);
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+
+        .page-title {
+
+            font-size: 38px;
+
+            font-weight: 800;
+
+            color: var(--navy);
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .page-description {
+
+            color: var(--muted);
+
+            font-size: 16px;
+
+            max-width: 700px;
+
+            margin-bottom: 0;
+
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main-wrapper {
+
+            padding: 45px 0 70px;
+
+        }
+
+
+        .result-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 12px 35px rgba(16, 24, 40, 0.06);
+
+            overflow: hidden;
+
+        }
+
+
+        /* =========================
+           RESULT TOP BAR
+        ========================= */
+
+        .result-top {
+
+            padding: 22px 25px;
+
+            border-bottom: 1px solid var(--border);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .result-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .result-heading-icon {
+
+            width: 44px;
+
+            height: 44px;
+
+            border-radius: 12px;
+
+            background: #eaf2ff;
+
+            color: var(--primary);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+        }
+
+
+        .result-heading h4 {
+
+            margin: 0;
+
+            font-weight: 700;
+
+            color: var(--navy);
+
+        }
+
+
+        .result-heading p {
+
+            margin: 3px 0 0;
+
+            font-size: 13px;
+
+            color: var(--muted);
+
+        }
+
+
+        /* =========================
+           ANALYSIS STATUS
+        ========================= */
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 8px 13px;
+
+            border-radius: 50px;
+
+            background: #ecfdf3;
+
+            color: var(--success);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+        }
+
+
+        .status-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            background: var(--success);
+
+            border-radius: 50%;
+
+        }
+
+
+        /* =========================
+           PRODUCT IMAGE
+        ========================= */
+
+        .image-section {
+
+            padding: 30px;
+
+        }
+
+
+        .image-box {
+
+            background: #f7f9fd;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            min-height: 450px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            position: relative;
+
+        }
+
+
+        .image-box img {
+
+            max-width: 100%;
+
+            max-height: 420px;
+
+            object-fit: contain;
+
+            border-radius: 10px;
+
+        }
+
+
+        .image-label {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 15px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            padding: 7px 11px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: var(--muted);
+
+        }
+
+
+        /* =========================
+           PRODUCT SUMMARY
+        ========================= */
+
+        .summary-card {
+
+            background: var(--soft);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding: 24px;
+
+        }
+
+
+        .summary-label {
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            color: var(--muted);
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .summary-title {
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            color: var(--navy);
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .summary-brand {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           DETAILS
+        ========================= */
+
+        .details-title {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: var(--navy);
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .detail-item {
+
+            border: 1px solid var(--border);
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            height: 100%;
+
+        }
+
+
+        .detail-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            border-radius: 9px;
+
+            background: #edf4ff;
+
+            color: var(--primary);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 10px;
+
+            font-size: 16px;
+
+        }
+
+
+        .detail-label {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .detail-value {
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            word-break: break-word;
+
+        }
+
+
+        .not-detected {
+
+            color: #98a2b3;
+
+            font-weight: 500;
+
+            font-style: italic;
+
+        }
+
+
+        /* =========================
+           MRP
+        ========================= */
+
+        .mrp-card {
+
+            margin-top: 18px;
+
+            background: #effaf4;
+
+            border: 1px solid #ccebd8;
+
+            border-radius: 12px;
+
+            padding: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .mrp-label {
+
+            color: #356b4b;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .mrp-value {
+
+            color: var(--success);
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+        }
+
+
+        /* =========================
+           INGREDIENTS
+        ========================= */
+
+        .ingredients-box {
+
+            margin-top: 18px;
+
+            padding: 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+        }
+
+
+        .ingredients-title {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+            color: var(--navy);
+
+        }
+
+
+        .ingredients-text {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin: 0;
+
+        }
+
+
+        /* =================================================
+           COMPLIANCE RESULT
+        ================================================= */
+
+        .compliance-section {
+
+            padding: 30px;
+
+            border-top: 1px solid var(--border);
+
+            background: #ffffff;
+
+        }
+
+
+        .compliance-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .compliance-title {
+
+            margin: 0;
+
+            color: var(--navy);
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+        }
+
+
+        .compliance-subtitle {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin: 4px 0 0;
+
+        }
+
+
+        /* =========================
+           SCORE CARD
+        ========================= */
+
+        .compliance-score-card {
+
+            background: linear-gradient(
+                135deg,
+                #f8fbff,
+                #eef5ff
+            );
+
+            border: 1px solid #dbe7fa;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            height: 100%;
+
+        }
+
+
+        .score-label {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+        }
+
+
+        .score-value {
+
+            color: var(--primary);
+
+            font-size: 38px;
+
+            font-weight: 800;
+
+            margin-top: 5px;
+
+        }
+
+
+        .score-value small {
+
+            color: var(--muted);
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================
+           STATUS CARD
+        ========================= */
+
+        .compliance-status-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            height: 100%;
+
+        }
+
+
+        .status-label {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .compliance-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+        }
+
+
+        .compliance-status.pass {
+
+            color: var(--success);
+
+            background: #ecfdf3;
+
+        }
+
+
+        .compliance-status.review {
+
+            color: var(--warning);
+
+            background: #fff7ed;
+
+        }
+
+
+        .compliance-status.fail {
+
+            color: var(--danger);
+
+            background: #fef2f2;
+
+        }
+
+
+        /* =========================
+           COMPLIANCE CHECKS
+        ========================= */
+
+        .compliance-check {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px 16px;
+
+            margin-bottom: 9px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+            transition: 0.2s;
+
+        }
+
+
+        .compliance-check:hover {
+
+            border-color: #cbdcff;
+
+            background: #fbfdff;
+
+        }
+
+
+        .compliance-check-name {
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        .compliance-check-message {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            margin-top: 3px;
+
+        }
+
+
+        .compliance-badge {
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+        }
+
+
+        .compliance-badge.pass {
+
+            color: var(--success);
+
+            background: #ecfdf3;
+
+            border: 1px solid #ccebd8;
+
+        }
+
+
+        .compliance-badge.review {
+
+            color: var(--warning);
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+        }
+
+
+        .compliance-badge.fail {
+
+            color: var(--danger);
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+
+        }
+
+
+        /* =========================
+           COMPLIANCE ISSUES
+        ========================= */
+
+        .compliance-issues {
+
+            margin-top: 20px;
+
+            background: #fffbeb;
+
+            border: 1px solid #fde68a;
+
+            border-radius: 14px;
+
+            padding: 18px;
+
+        }
+
+
+        .compliance-issues-title {
+
+            color: #92400e;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .compliance-issue {
+
+            color: #78350f;
+
+            font-size: 13px;
+
+            padding: 7px 0;
+
+            border-bottom: 1px solid rgba(
+                146,
+                64,
+                14,
+                0.08
+            );
+
+        }
+
+
+        .compliance-issue:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        /* =========================
+           OCR SECTION
+        ========================= */
+
+        .ocr-section {
+
+            margin-top: 0;
+
+            padding: 30px;
+
+            border-top: 1px solid var(--border);
+
+        }
+
+
+        .section-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .section-title {
+
+            margin: 0;
+
+            color: var(--navy);
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+        }
+
+
+        .section-subtitle {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin: 3px 0 0;
+
+        }
+
+
+        .ocr-box {
+
+            background: #0b1736;
+
+            color: #dbeafe;
+
+            border-radius: 14px;
+
+            padding: 22px;
+
+            max-height: 320px;
+
+            overflow-y: auto;
+
+            border: 1px solid #1b2b55;
+
+        }
+
+
+        .ocr-box pre {
+
+            white-space: pre-wrap;
+
+            word-break: break-word;
+
+            margin: 0;
+
+            font-family: "Work Sans", sans-serif;
+
+            font-size: 13px;
+
+            line-height: 1.75;
+
+        }
+
+
+        /* =========================
+           INFORMATION BOX
+        ========================= */
+
+        .info-box {
+
+            margin-top: 25px;
+
+            background: #f8fbff;
+
+            border: 1px solid #dbe8ff;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            display: flex;
+
+            gap: 14px;
+
+        }
+
+
+        .info-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            flex-shrink: 0;
+
+            border-radius: 10px;
+
+            background: #e4efff;
+
+            color: var(--primary);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .info-box h6 {
+
+            margin: 0 0 5px;
+
+            color: var(--navy);
+
+            font-weight: 700;
+
+        }
+
+
+        .info-box p {
+
+            margin: 0;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           ACTION BUTTONS
+        ========================= */
+
+        .action-section {
+
+            padding: 22px 30px;
+
+            background: #fafbfe;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .action-text h6 {
+
+            margin: 0;
+
+            font-weight: 700;
+
+            color: var(--navy);
+
+        }
+
+
+        .action-text p {
+
+            margin: 3px 0 0;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+
+        .action-buttons {
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: var(--navy);
+
+            color: white;
+
+            padding: 35px 0;
+
+        }
+
+
+        .footer-brand {
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .footer-text {
+
+            color: #aebbd5;
+
+            font-size: 13px;
+
+            max-width: 550px;
+
+            margin: 0;
+
+        }
+
+
+        .footer-bottom {
+
+            border-top: 1px solid rgba(
+                255,
+                255,
+                255,
+                0.1
+            );
+
+            margin-top: 25px;
+
+            padding-top: 18px;
+
+            color: #93a3c4;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+
+                font-size: 30px;
+
+            }
+
+
+            .main-wrapper {
+
+                padding-top: 25px;
+
+            }
+
+
+            .image-section {
+
+                padding: 18px;
+
+            }
+
+
+            .image-box {
+
+                min-height: 300px;
+
+            }
+
+
+            .compliance-section {
+
+                padding: 20px;
+
+            }
+
+
+            .compliance-check {
+
+                align-items: flex-start;
+
+            }
+
+
+            .ocr-section {
+
+                padding: 20px;
+
+            }
+
+
+            .action-section {
+
+                padding: 20px;
+
+            }
+
+
+            .action-buttons {
+
+                width: 100%;
+
+            }
+
+
+            .action-buttons a {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand"
+            href="{% url 'indexpage' %}"
+        >
+
+            <span class="brand-icon">
+
+                <i class="bi bi-shield-check"></i>
+
+            </span>
+
+            LegalMetriX
+
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="mainNavbar"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{% url 'user_dashboard' %}"
+                    >
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{% url 'upload_product' %}"
+                    >
+
+                        Analyze Product
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{% url 'product_list' %}"
+                    >
+
+                        History
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item ms-lg-3">
+
+                    <a
+                        href="{% url 'user_profile' %}"
+                        class="btn-main"
+                    >
+
+                        <i class="bi bi-person-circle me-1"></i>
+
+                        My Profile
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <div class="breadcrumb-text">
+
+            <a href="{% url 'user_dashboard' %}">
+
+                Dashboard
+
+            </a>
+
+            <span class="mx-2">/</span>
+
+            Product Analysis
+
+        </div>
+
+
+        <h1 class="page-title">
+
+            Product Analysis Result
+
+        </h1>
+
+
+        <p class="page-description">
+
+            Review the information extracted from your uploaded
+            product label using OCR and AI-powered analysis.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main-wrapper">
+
+    <div class="container">
+
+        <div class="result-card">
+
+
+            <!-- =========================
+                 RESULT HEADER
+            ========================= -->
+
+            <div class="result-top">
+
+                <div class="result-heading">
+
+                    <div class="result-heading-icon">
+
+                        <i class="bi bi-file-earmark-check"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h4>
+
+                            Extracted Product Information
+
+                        </h4>
+
+
+                        <p>
+
+                            Information detected from the uploaded label
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-badge">
+
+                    <span class="status-dot"></span>
+
+                    Analysis Completed
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PRODUCT CONTENT
+            ========================= -->
+
+            <div class="image-section">
+
+                <div class="row g-4">
+
+
+                    <!-- =========================
+                         IMAGE
+                    ========================= -->
+
+                    <div class="col-lg-5">
+
+                        <div class="image-box">
+
+                            <div class="image-label">
+
+                                <i class="bi bi-image me-1"></i>
+
+                                Uploaded Label
+
+                            </div>
+
+
+                            {% if product.product_image %}
+
+                                <img
+                                    src="{{ product.product_image.url }}"
+                                    alt="Product Image"
+                                >
+
+                            {% else %}
+
+                                <div class="text-center text-muted">
+
+                                    <i
+                                        class="bi bi-image"
+                                        style="font-size:50px;"
+                                    ></i>
+
+
+                                    <p class="mt-2">
+
+                                        No product image available
+
+                                    </p>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         DETAILS
+                    ========================= -->
+
+                    <div class="col-lg-7">
+
+
+                        <div class="summary-card mb-4">
+
+                            <div class="summary-label">
+
+                                Product
+
+                            </div>
+
+
+                            <div class="summary-title">
+
+                                {% if product.product_name %}
+
+                                    {{ product.product_name }}
+
+                                {% else %}
+
+                                    Product information not detected
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="summary-brand">
+
+                                {% if product.brand %}
+
+                                    Brand:
+
+                                    <strong>
+
+                                        {{ product.brand }}
+
+                                    </strong>
+
+                                {% else %}
+
+                                    Brand not detected
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <h5 class="details-title">
+
+                            <i class="bi bi-info-circle me-2"></i>
+
+                            Label Information
+
+                        </h5>
+
+
+
+                        <div class="row g-3">
+
+
+                            <!-- Manufacturer -->
+
+                            <div class="col-md-6">
+
+                                <div class="detail-item">
+
+                                    <div class="detail-icon">
+
+                                        <i class="bi bi-building"></i>
+
+                                    </div>
+
+
+                                    <div class="detail-label">
+
+                                        Manufacturer
+
+                                    </div>
+
+
+                                    <div class="detail-value">
+
+                                        {% if product.manufacturer %}
+
+                                            {{ product.manufacturer }}
+
+                                        {% else %}
+
+                                            <span class="not-detected">
+
+                                                Not detected
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Batch -->
+
+                            <div class="col-md-6">
+
+                                <div class="detail-item">
+
+                                    <div class="detail-icon">
+
+                                        <i class="bi bi-upc-scan"></i>
+
+                                    </div>
+
+
+                                    <div class="detail-label">
+
+                                        Batch Number
+
+                                    </div>
+
+
+                                    <div class="detail-value">
+
+                                        {% if product.batch_number %}
+
+                                            {{ product.batch_number }}
+
+                                        {% else %}
+
+                                            <span class="not-detected">
+
+                                                Not detected
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Manufacturing Date -->
+
+                            <div class="col-md-6">
+
+                                <div class="detail-item">
+
+                                    <div class="detail-icon">
+
+                                        <i class="bi bi-calendar-check"></i>
+
+                                    </div>
+
+
+                                    <div class="detail-label">
+
+                                        Manufacturing Date
+
+                                    </div>
+
+
+                                    <div class="detail-value">
+
+                                        {% if product.manufacturing_date %}
+
+                                            {{ product.manufacturing_date }}
+
+                                        {% else %}
+
+                                            <span class="not-detected">
+
+                                                Not detected
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Expiry -->
+
+                            <div class="col-md-6">
+
+                                <div class="detail-item">
+
+                                    <div class="detail-icon">
+
+                                        <i class="bi bi-calendar-x"></i>
+
+                                    </div>
+
+
+                                    <div class="detail-label">
+
+                                        Expiry Date
+
+                                    </div>
+
+
+                                    <div class="detail-value">
+
+                                        {% if product.expiry_date %}
+
+                                            {{ product.expiry_date }}
+
+                                        {% else %}
+
+                                            <span class="not-detected">
+
+                                                Not detected
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Net Weight -->
+
+                            <div class="col-md-6">
+
+                                <div class="detail-item">
+
+                                    <div class="detail-icon">
+
+                                        <i class="bi bi-box-seam"></i>
+
+                                    </div>
+
+
+                                    <div class="detail-label">
+
+                                        Net Quantity / Weight
+
+                                    </div>
+
+
+                                    <div class="detail-value">
+
+                                        {% if product.net_weight %}
+
+                                            {{ product.net_weight }}
+
+                                        {% else %}
+
+                                            <span class="not-detected">
+
+                                                Not detected
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- MRP -->
+
+                            <div class="col-md-6">
+
+                                <div class="detail-item">
+
+                                    <div class="detail-icon">
+
+                                        <i class="bi bi-currency-rupee"></i>
+
+                                    </div>
+
+
+                                    <div class="detail-label">
+
+                                        Maximum Retail Price
+
+                                    </div>
+
+
+                                    <div class="detail-value">
+
+                                        {% if product.mrp %}
+
+                                            ₹{{ product.mrp }}
+
+                                        {% else %}
+
+                                            <span class="not-detected">
+
+                                                Not detected
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- MRP Highlight -->
+
+                        {% if product.mrp %}
+
+                        <div class="mrp-card">
+
+                            <div>
+
+                                <div class="mrp-label">
+
+                                    Maximum Retail Price
+
+                                </div>
+
+
+                                <small class="text-muted">
+
+                                    Detected from product label
+
+                                </small>
+
+                            </div>
+
+
+                            <div class="mrp-value">
+
+                                ₹{{ product.mrp }}
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+
+
+                        <!-- Ingredients -->
+
+                        <div class="ingredients-box">
+
+                            <div class="ingredients-title">
+
+                                <i class="bi bi-list-check me-2"></i>
+
+                                Ingredients
+
+                            </div>
+
+
+                            <p class="ingredients-text">
+
+                                {% if product.ingredients %}
+
+                                    {{ product.ingredients }}
+
+                                {% else %}
+
+                                    <span class="not-detected">
+
+                                        Ingredients not detected from
+                                        the uploaded label.
+
+                                    </span>
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 COMPLIANCE RESULT
+            ================================================= -->
+
+            <div class="compliance-section">
+
+
+                <div class="compliance-header">
+
+                    <div>
+
+                        <h5 class="compliance-title">
+
+                            <i class="bi bi-shield-check me-2"></i>
+
+                            Compliance Result
+
+                        </h5>
+
+
+                        <p class="compliance-subtitle">
+
+                            Automated compliance checks based on the
+                            extracted product label information.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================
+                     SCORE + STATUS
+                ========================= -->
+
+                <div class="row g-3 mb-4">
+
+
+                    <!-- SCORE -->
+
+                    <div class="col-md-6">
+
+                        <div class="compliance-score-card">
+
+                            <div class="score-label">
+
+                                Compliance Score
+
+                            </div>
+
+
+                            <div class="score-value">
+
+                                {% if product.compliance_score != None %}
+
+                                    {{ product.compliance_score }}
+
+                                {% else %}
+
+                                    0
+
+                                {% endif %}
+
+                                <small>/ 100</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    <div class="col-md-6">
+
+                        <div class="compliance-status-card">
+
+                            <div class="status-label">
+
+                                Verification Status
+
+                            </div>
+
+
+                            {% if product.compliance_status == "compliant" %}
+
+                                <span class="compliance-status pass">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    COMPLIANT
+
+                                </span>
+
+
+                            {% elif product.compliance_status == "non_compliant" %}
+
+                                <span class="compliance-status fail">
+
+                                    <i class="bi bi-x-circle-fill"></i>
+
+                                    NON-COMPLIANT
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="compliance-status review">
+
+                                    <i class="bi bi-exclamation-circle-fill"></i>
+
+                                    NEEDS REVIEW
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================
+                     COMPLIANCE CHECKS
+                ========================= -->
+
+                <div class="mb-3">
+
+                    <h6 class="details-title">
+
+                        <i class="bi bi-list-check me-2"></i>
+
+                        Compliance Checks
+
+                    </h6>
+
+
+                    {% for key, check in compliance_checks.items %}
+
+                    <div class="compliance-check">
+
+
+                        <div>
+
+                            <div class="compliance-check-name">
+
+                                {% if key == "product_name" %}
+
+                                    Product Name
+
+                                {% elif key == "manufacturer" %}
+
+                                    Manufacturer
+
+                                {% elif key == "net_quantity" %}
+
+                                    Net Quantity
+
+                                {% elif key == "manufacturing_date" %}
+
+                                    Manufacturing Date
+
+                                {% elif key == "expiry_date" %}
+
+                                    Expiry Date
+
+                                {% elif key == "mrp" %}
+
+                                    Maximum Retail Price
+
+                                {% elif key == "batch_number" %}
+
+                                    Batch / Lot Number
+
+                                {% elif key == "consumer_care" %}
+
+                                    Consumer Care
+
+                                {% elif key == "brand" %}
+
+                                    Brand
+
+                                {% elif key == "ingredients" %}
+
+                                    Ingredients
+
+                                {% else %}
+
+                                    {{ key|title }}
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="compliance-check-message">
+
+                                {% if check.message %}
+
+                                    {{ check.message }}
+
+                                {% else %}
+
+                                    No additional information available.
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div>
+
+                            {% if check.status == "pass" %}
+
+                                <span class="compliance-badge pass">
+
+                                    PASS
+
+                                </span>
+
+
+                            {% elif check.status == "fail" %}
+
+                                <span class="compliance-badge fail">
+
+                                    FAIL
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="compliance-badge review">
+
+                                    REVIEW
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                    </div>
+
+                    {% empty %}
+
+
+                    <div class="text-muted small">
+
+                        No compliance checks available.
+
+                    </div>
+
+
+                    {% endfor %}
+
+                </div>
+
+
+
+                <!-- =========================
+                     ISSUES
+                ========================= -->
+
+                {% if compliance_issues %}
+
+                <div class="compliance-issues">
+
+
+                    <div class="compliance-issues-title">
+
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+
+                        Items Requiring Review
+
+                    </div>
+
+
+                    {% for issue in compliance_issues %}
+
+                    <div class="compliance-issue">
+
+                        <i class="bi bi-dot me-1"></i>
+
+                        {{ issue }}
+
+                    </div>
+
+                    {% endfor %}
+
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 OCR TEXT
+            ========================= -->
+
+            <div class="ocr-section">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h5 class="section-title">
+
+                            <i class="bi bi-file-text me-2"></i>
+
+                            Raw OCR Text
+
+                        </h5>
+
+
+                        <p class="section-subtitle">
+
+                            Original text extracted from the uploaded
+                            product image.
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="badge rounded-pill text-bg-light">
+
+                        <i class="bi bi-cpu me-1"></i>
+
+                        OCR Output
+
+                    </span>
+
+                </div>
+
+
+
+                <div class="ocr-box">
+
+                    <pre>{% if product.extracted_text %}{{ product.extracted_text }}{% else %}No OCR text was detected from this image.{% endif %}</pre>
+
+                </div>
+
+
+
+                <!-- Information -->
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-info-lg"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h6>
+
+                            About this result
+
+                        </h6>
+
+
+                        <p>
+
+                            The information displayed above is extracted
+                            from the uploaded product label using OCR and
+                            automated information extraction. Always verify
+                            important information against the original
+                            product packaging before making compliance
+                            decisions.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 ACTIONS
+            ========================= -->
+
+            <div class="action-section">
+
+
+                <div class="action-text">
+
+                    <h6>
+
+                        Want to analyze another product?
+
+                    </h6>
+
+
+                    <p>
+
+                        Upload another product label for analysis.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="action-buttons">
+
+
+                    <a
+                        href="{% url 'product_list' %}"
+                        class="btn-outline-main"
+                    >
+
+                        <i class="bi bi-clock-history me-1"></i>
+
+                        View History
+
+                    </a>
+
+
+
+                    <a
+                        href="{% url 'upload_product' %}"
+                        class="btn-main"
+                    >
+
+                        <i class="bi bi-camera me-1"></i>
+
+                        Analyze Another Product
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-brand">
+
+            <i class="bi bi-shield-check me-2"></i>
+
+            LegalMetriX
+
+        </div>
+
+
+        <p class="footer-text">
+
+            AI-powered packaged commodity label analysis
+            designed to help identify and review important
+            product information.
+
+        </p>
+
+
+        <div class="footer-bottom">
+
+            © 2026 LegalMetriX.
+
+            Product information is generated from uploaded
+            labels and should be independently verified.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
