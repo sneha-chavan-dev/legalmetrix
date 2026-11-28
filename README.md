@@ -27,5 +27,5 @@ LegalMetrix is a product label inspection and compliance verification system des
 
 ## Technology
 
-Python, Django, HTML, CSS, JavaScript, OCR and Image Processing.
+Python, Django, HTML, CSS, JavaScript, OCR,tessaract,and Image Processing.
 
